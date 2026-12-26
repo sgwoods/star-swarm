@@ -32,76 +32,6 @@ was never a deployment question:
   rule needs to have ready — provenance for the sprite and font pixels and for
   every synthesised sound — and whether anything shipped falls short of it.
 
-## Next: Milestone 3 — configurable
-
-The ability registry and all six of its new abilities have landed, and so have
-the playability checks in the validator and two games that switch all six on
-between them — Spore Storm with `splitOnHit`, `shield`, `teleport` and
-`spawnMinions`, Mirage with `transform` and `mirrorPlayer` — with the sounds and
-effects their events want. All of it has moved to
-[`docs/ARCHITECTURE.md`](ARCHITECTURE.md#44-where-a-second-game-plugs-in)
-([§4.4](ARCHITECTURE.md#44-where-a-second-game-plugs-in) and
-[§4.7](ARCHITECTURE.md#47-the-playability-pass)), which is where a thing that
-exists is described.
-
-The second game has landed too, and moved to
-[`docs/ARCHITECTURE.md`](ARCHITECTURE.md#44-where-a-second-game-plugs-in): the
-Galaxian-lineage game, as a pack, a `rules.json` and a variant document and
-nothing else. What it **found** rather than built is the one thing that answer
-stops short of — a sortie group, enemies that fly together and are scored as a
-group, which the second lineage's escorted flagship needs and the first game's
-escorted captor needs as well. The engine has one now, and Classic's bosses fly
-with their escorts ([§4.4](ARCHITECTURE.md#44-where-a-second-game-plugs-in)).
-Whether the second game's flagship names its own is a question for the captain
-rather than a task, so it is not scheduled here.
-
-The pack manager and the stage-sequence editor have landed, and moved to
-[`docs/ARCHITECTURE.md`](ARCHITECTURE.md#the-pack-manager-and-the-stage-sequence-editor)
-with what they check and what they cost — and so has the answer to what an edit
-made with them is: a named variation beside the shipped game rather than a change
-to it ([`docs/ARCHITECTURE.md`](ARCHITECTURE.md#a-players-variations)). A
-variation now leaves the browser it was made in as the variant document it is, and
-comes back in on another machine refused for exactly what any variant is refused
-for ([`docs/ARCHITECTURE.md`](ARCHITECTURE.md#carrying-a-variation-to-another-machine)).
-And other players' variations have a place: a curated shelf published with the
-game, a guide for submitting one, and a gate that flies every submission before
-anybody reads it ([`docs/ARCHITECTURE.md`](ARCHITECTURE.md#the-shelf-other-players-variations)).
-The captain chose a curated shelf over a shared store open to anyone, so the
-shelf is that place rather than a step towards one.
-
-- **Later: more of a game's own options, once two decisions are the captain's.**
-  The card a game's attract screen opens
-  ([`docs/ARCHITECTURE.md`](ARCHITECTURE.md#a-games-own-options)) will offer
-  anything beyond starting ships and audio themes only once the captain has decided
-  two things, rather than on code: **which values a player may change at all** —
-  a scoring value would change what a score means — and
-  **whether a game altered that way still carries the reference game's name** on a
-  score or on a shared variation, since a score earned on free ships and tripled
-  points is not comparable to one earned as shipped. Neither will be decided by
-  whoever builds the next row.
-- **Later: more of what a game sounds like, each a decision of its own.** Audio
-  themes will stay effect-and-jingle substitutions until the captain asks for more
-  than that. Four things are deliberately left for later rather than folded into
-  them: music tracks that play under a game, as opposed to the short jingles a
-  theme can already replace; sampled audio of any kind, which would be a second
-  audio pipeline beside the synth; a player customising single sounds, which
-  would be a value of their own rather than a choice among declared ones; and
-  sharing a theme between players, which is a pack's sounds rather than a choice
-  among them and so waits on the shelf taking more than variations.
-- **Later, and only if anyone comes: whole games on the shelf.** The shelf will
-  go on taking variations alone until somebody actually offers a game — a pack of
-  their own — and the captain decides to take one. That will be a question of what
-  a gate can prove about content it has never seen, since a pack can carry rules,
-  art and sound where a variation can only select among them, and it will not be
-  settled by whoever builds it.
-
-_Exit check:_ a player can change the rules from inside the game, a forged pack
-fails validation for being unplayable rather than merely malformed, and a pack
-with a new ability plays without an engine change — the first met by the pack
-manager and the stage-sequence editor, the second by the validator's playability
-pass, and the third by `tests/sim/ability-pack.test.ts`. The second game is in as
-well, by a pack, a `rules.json` and a variant and no engine change.
-
 ## Now: Milestone 4 — prompt forge
 
 The skill, the guide it reads and the first forged pack have landed, so they have
@@ -334,3 +264,73 @@ scoring.
 
 _Exit check:_ someone who knows the arcade game plays ten minutes and says "yep,
 that's it", with golden replay tests for the key behaviours.
+
+### Milestone 3 — configurable
+
+The ability registry and all six of its new abilities have landed, and so have
+the playability checks in the validator and two games that switch all six on
+between them — Spore Storm with `splitOnHit`, `shield`, `teleport` and
+`spawnMinions`, Mirage with `transform` and `mirrorPlayer` — with the sounds and
+effects their events want. All of it has moved to
+[`docs/ARCHITECTURE.md`](ARCHITECTURE.md#44-where-a-second-game-plugs-in)
+([§4.4](ARCHITECTURE.md#44-where-a-second-game-plugs-in) and
+[§4.7](ARCHITECTURE.md#47-the-playability-pass)), which is where a thing that
+exists is described.
+
+The second game has landed too, and moved to
+[`docs/ARCHITECTURE.md`](ARCHITECTURE.md#44-where-a-second-game-plugs-in): the
+second lineage's game, Convoy, as a pack, a `rules.json` and a variant document and
+nothing else. What it **found** rather than built is the one thing that answer
+stops short of — a sortie group, enemies that fly together and are scored as a
+group, which the second lineage's escorted flagship needs and the first game's
+escorted captor needs as well. The engine has one now, and Classic's bosses fly
+with their escorts ([§4.4](ARCHITECTURE.md#44-where-a-second-game-plugs-in)).
+Whether the second game's flagship names its own is a question for the captain
+rather than a task, so it is not scheduled here.
+
+The pack manager and the stage-sequence editor have landed, and moved to
+[`docs/ARCHITECTURE.md`](ARCHITECTURE.md#the-pack-manager-and-the-stage-sequence-editor)
+with what they check and what they cost — and so has the answer to what an edit
+made with them is: a named variation beside the shipped game rather than a change
+to it ([`docs/ARCHITECTURE.md`](ARCHITECTURE.md#a-players-variations)). A
+variation now leaves the browser it was made in as the variant document it is, and
+comes back in on another machine refused for exactly what any variant is refused
+for ([`docs/ARCHITECTURE.md`](ARCHITECTURE.md#carrying-a-variation-to-another-machine)).
+And other players' variations have a place: a curated shelf published with the
+game, a guide for submitting one, and a gate that flies every submission before
+anybody reads it ([`docs/ARCHITECTURE.md`](ARCHITECTURE.md#the-shelf-other-players-variations)).
+The captain chose a curated shelf over a shared store open to anyone, so the
+shelf is that place rather than a step towards one.
+
+- **Later: more of a game's own options, once two decisions are the captain's.**
+  The card a game's attract screen opens
+  ([`docs/ARCHITECTURE.md`](ARCHITECTURE.md#a-games-own-options)) will offer
+  anything beyond starting ships and audio themes only once the captain has decided
+  two things, rather than on code: **which values a player may change at all** —
+  a scoring value would change what a score means — and
+  **whether a game altered that way still carries the reference game's name** on a
+  score or on a shared variation, since a score earned on free ships and tripled
+  points is not comparable to one earned as shipped. Neither will be decided by
+  whoever builds the next row.
+- **Later: more of what a game sounds like, each a decision of its own.** Audio
+  themes will stay effect-and-jingle substitutions until the captain asks for more
+  than that. Four things are deliberately left for later rather than folded into
+  them: music tracks that play under a game, as opposed to the short jingles a
+  theme can already replace; sampled audio of any kind, which would be a second
+  audio pipeline beside the synth; a player customising single sounds, which
+  would be a value of their own rather than a choice among declared ones; and
+  sharing a theme between players, which is a pack's sounds rather than a choice
+  among them and so waits on the shelf taking more than variations.
+- **Later, and only if anyone comes: whole games on the shelf.** The shelf will
+  go on taking variations alone until somebody actually offers a game — a pack of
+  their own — and the captain decides to take one. That will be a question of what
+  a gate can prove about content it has never seen, since a pack can carry rules,
+  art and sound where a variation can only select among them, and it will not be
+  settled by whoever builds it.
+
+_Exit check:_ a player can change the rules from inside the game, a forged pack
+fails validation for being unplayable rather than merely malformed, and a pack
+with a new ability plays without an engine change — the first met by the pack
+manager and the stage-sequence editor, the second by the validator's playability
+pass, and the third by `tests/sim/ability-pack.test.ts`. The second game is in as
+well, by a pack, a `rules.json` and a variant and no engine change.

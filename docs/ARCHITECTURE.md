@@ -71,7 +71,7 @@ each difficulty rank's own sequence of them and eight challenge stages are
 authored as pack data; and the capture mechanic — tractor beam,
 captured fighter, rogue, rescue and dual fighter — is in. A bomb, a tractor beam
 and flying into an enemy all take a fighter, which is every way the arcade has of
-doing it. Milestone 3 has begun: the variant concept, the start-up selector and
+doing it. Milestone 3 is complete: the variant concept, the start-up selector and
 the player-settings menu are in ([§4.5](#45-variants-the-games-this-build-offers)
 and [§6](#6-settings-and-the-difficulty-preset)), the validator flies every
 stage it passes ([§4.7](#47-the-playability-pass)), and the ability registry is
@@ -1018,8 +1018,8 @@ so it stops being something to attach to a pull request — and an `--out` endin
 
 ### 4.4 Where a second game plugs in
 
-Star Swarm is the first game on a shared arcade platform, and the Galaxian-lineage
-game is the second. A sibling game is **another pack and another `rules.json`**,
+Star Swarm is the first game on a shared arcade platform, and a game from the
+second lineage is the second. A sibling game is **another pack and another `rules.json`**,
 and nothing under `src/` changes — which [`packs/convoy/`](../packs/convoy/) now
 shows rather than expects, with the one capability it found missing set out below
 and in [§5](#5-what-is-not-here-yet).
