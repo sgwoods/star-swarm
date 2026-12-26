@@ -284,7 +284,7 @@ The shape of the schedule is unchanged and is worth stating once here, because t
 | Decision | Default in this plan | Alternatives |
 |---|---|---|
 | Title | Star Swarm | Your call |
-| Delivery mode | direct-PR, private GitHub repo | local-only (no GitHub; you approve local merges) |
+| Delivery mode | direct-PR, public GitHub repo (MIT), published to GitHub Pages | local-only (no GitHub; you approve local merges) |
 | Merge autonomy | You approve every merge | `+yolo`: first mate merges green, in-scope PRs itself |
 | Platform | Browser | Desktop wrapper (Tauri/Electron) later |
 | In-game prompting | Deferred to after M4 | Earlier, with your own API key |

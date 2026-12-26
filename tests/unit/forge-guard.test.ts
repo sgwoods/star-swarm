@@ -68,7 +68,7 @@ const REPO_ROOT = resolve(import.meta.dirname, '..', '..');
  * identify a *source*, so a claim about the arcade stays checkable — and
  * {@link PROVENANCE_IS_A_CITATION} is where that exemption lives.
  */
-const TRADEMARKED = ['galaga', 'namco', 'bandai'] as const;
+const TRADEMARKED = ['galaga', 'galaxian', 'namco', 'bandai'] as const;
 
 /**
  * The arcade's own words for its enemy types.
