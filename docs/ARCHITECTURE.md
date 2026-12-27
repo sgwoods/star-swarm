@@ -325,6 +325,13 @@ document does not write the address down: the deploy job publishes its URL as th
 repository's **Environments**. A hand-copied address here is the same
 hand-maintained fact the build stamp exists to avoid.
 
+A build also carries the notices its licences ask a copy to carry: the plugin in
+`vite.config.ts` emits the project's `LICENSE` and a third-party notices file
+beside `index.html`, both read from their sources by
+`scripts/licence-notices.ts` — the repository's own `LICENSE`, and the licence
+file each package in `package.json`'s `dependencies` ships in `node_modules`.
+`tests/unit/licence-notices.test.ts` builds the bundle and checks both.
+
 ### The portfolio hub reads the build; this project only tells it when
 
 The captain's portfolio site, the repository `sgwoods/public`, carries a status

@@ -158,6 +158,14 @@ the only document that answers that, and the only one under test.
 
 MIT — see [`LICENSE`](LICENSE).
 
+The art, font and sounds are covered too: the sprite and sound data in `packs/`,
+the glyphs in `src/render/text.ts` and the media in `docs/media/` are original
+works of the project under the same licence. [`NOTICE`](NOTICE) says so, says the
+project is not affiliated with or endorsed by the owners of the arcade games it
+pays tribute to, and records that Classic's and Convoy's colour-by-role scheme
+follows the originals on purpose. A built game carries `LICENSE` and the bundled
+dependencies' licences beside its `index.html`.
+
 ## Ground rules
 
 Game mechanics are fair to recreate; the original's art, audio, name and logo are

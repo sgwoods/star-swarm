@@ -121,6 +121,7 @@ The table is the output of a rule, and the **rule** is what to build: a base val
 
 - **Sprites:** original 16×16 designs in a limited palette (about 3 colours plus transparent per sprite), 2-frame wing flap animations, 4-frame explosions. Defined as data (section 7.4) so they're promptable.
 - **Palette:** saturated arcade colours on black; a global palette per pack.
+- **Colour by role:** Classic's enemies and Convoy's ranks keep the originals' colours as a deliberate tribute; [`NOTICE`](../NOTICE) records it.
 - **Fonts:** original 8×8 pixel font in the arcade spirit.
 - **Sound:** parametric synth voices (square, triangle, noise, pitch sweeps). Original short jingles for start, stage start, capture, rescue and challenge results. All defined as data.
 - **CRT option:** optional scanline/curvature shader, off by default.
