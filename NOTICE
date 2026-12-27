@@ -1,0 +1,40 @@
+Star Swarm
+Copyright (c) 2026 Steven G Woods
+
+This notice clarifies what the MIT licence in LICENSE covers. It adds no terms
+of its own.
+
+Art, font and sounds
+--------------------
+
+Star Swarm ships no image, audio or font files as game assets. Its art, font
+and sounds are data written in this repository, and they are original works of
+the project, licensed under the same MIT licence as the code:
+
+- the sprites and sounds of every pack: the sprite documents under
+  packs/*/sprites/ and the sound documents under packs/*/sounds/;
+- the pixel font: the glyphs defined in src/render/text.ts;
+- the media under docs/media/: the contact sheets, screenshots, clips and
+  recordings made from this game and the data above.
+
+No affiliation
+--------------
+
+Star Swarm pays tribute to classic arcade games. It is not affiliated with,
+sponsored by or endorsed by the owners of those games.
+
+Colour by role, as a tribute
+----------------------------
+
+The Classic pack's enemies and the Convoy pack's ranks deliberately keep the
+colour the original games gave each role, as a tribute:
+
+- Classic: the drone is yellow and blue, the wing is red, the warden is green
+  and turns blue on its first hit, and a captured fighter is the player's own
+  ship with its white turned red.
+- Convoy: the flagship is yellow and red, the escort red, the raider purple and
+  the scout blue.
+
+Part of that is game mechanics rather than decoration: the warden's change of
+colour is how the game shows that it has been hit once, and a captured fighter's
+red is how it shows that the ship has turned hostile.

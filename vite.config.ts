@@ -3,6 +3,7 @@ import { resolve } from 'node:path';
 import { defineConfig, type Plugin } from 'vite';
 
 import { buildIdentity, buildIdentityJson } from './scripts/build-identity.js';
+import { licenceNotices } from './scripts/licence-notices.js';
 import { HOST, STAR_SWARM, stampPage, whoamiMiddleware } from './scripts/localhost.js';
 import { BUILD_IDENTITY_FILE } from './src/ui/build-info.js';
 
@@ -51,6 +52,26 @@ function buildIdentityRoute(): Plugin {
     },
     generateBundle() {
       this.emitFile({ type: 'asset', fileName: BUILD_IDENTITY_FILE, source: json });
+    },
+  };
+}
+
+/**
+ * Emit the project's `LICENSE` and the bundled dependencies' licence notices
+ * beside `index.html`, so the published game carries the notices its licences
+ * require (`scripts/licence-notices.ts` reads them from their sources).
+ *
+ * `apply: 'build'`: only a build is a copy that leaves this machine.
+ * `tests/unit/licence-notices.test.ts` builds the bundle and checks both files.
+ */
+function licenceFiles(): Plugin {
+  return {
+    name: 'star-swarm:licence-notices',
+    apply: 'build',
+    generateBundle() {
+      for (const [fileName, source] of Object.entries(licenceNotices(import.meta.dirname))) {
+        this.emitFile({ type: 'asset', fileName, source });
+      }
     },
   };
 }
@@ -142,7 +163,7 @@ export default defineConfig({
   // Relative base so a built bundle also works when served from a subpath
   // (e.g. GitHub Pages), which section 12 lists as a later candidate.
   base: './',
-  plugins: [buildIdentityRoute(), labRoute(), localIdentity()],
+  plugins: [buildIdentityRoute(), licenceFiles(), labRoute(), localIdentity()],
   // The localhost agreement (README, "Local ports"): 127.0.0.1 only, and the
   // block's default port. `strictPort` is the half that matters — without it
   // Vite walks upwards from a busy port, and out of the block.
@@ -152,4 +173,4 @@ export default defineConfig({
   build: { target: 'es2022', sourcemap: true, rolldownOptions: { input: PAGES } },
 });
 
-export { buildIdentityRoute, labRoute, localIdentity, PAGES };
+export { buildIdentityRoute, labRoute, licenceFiles, localIdentity, PAGES };
