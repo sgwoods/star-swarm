@@ -1,0 +1,389 @@
+{
+  "aliens": {
+    "purple": {
+      "role": "wing",
+      "hp": 1,
+      "hitColours": [],
+      "scoreBase": 90
+    },
+    "green": {
+      "role": "drone",
+      "hp": 1,
+      "hitColours": [],
+      "scoreBase": 60
+    },
+    "pink": {
+      "role": "warden",
+      "hp": 2,
+      "hitColours": ["cyan"],
+      "scoreBase": 170
+    }
+  },
+  "formationId": "trench26",
+  "formation": {
+    "grid": {
+      "originX": 32,
+      "originY": 60,
+      "columnSpacing": 8,
+      "rowSpacing": 5
+    },
+    "slots": [
+      {
+        "row": 0,
+        "column": 8,
+        "role": "warden"
+      },
+      {
+        "row": 0,
+        "column": 10,
+        "role": "warden"
+      },
+      {
+        "row": 4,
+        "column": 4,
+        "role": "wing"
+      },
+      {
+        "row": 4,
+        "column": 6,
+        "role": "wing"
+      },
+      {
+        "row": 4,
+        "column": 8,
+        "role": "wing"
+      },
+      {
+        "row": 4,
+        "column": 10,
+        "role": "wing"
+      },
+      {
+        "row": 4,
+        "column": 12,
+        "role": "wing"
+      },
+      {
+        "row": 4,
+        "column": 14,
+        "role": "wing"
+      },
+      {
+        "row": 8,
+        "column": 2,
+        "role": "drone"
+      },
+      {
+        "row": 8,
+        "column": 4,
+        "role": "drone"
+      },
+      {
+        "row": 8,
+        "column": 6,
+        "role": "drone"
+      },
+      {
+        "row": 8,
+        "column": 8,
+        "role": "drone"
+      },
+      {
+        "row": 8,
+        "column": 10,
+        "role": "drone"
+      },
+      {
+        "row": 8,
+        "column": 12,
+        "role": "drone"
+      },
+      {
+        "row": 8,
+        "column": 14,
+        "role": "drone"
+      },
+      {
+        "row": 8,
+        "column": 16,
+        "role": "drone"
+      },
+      {
+        "row": 12,
+        "column": 0,
+        "role": "drone"
+      },
+      {
+        "row": 12,
+        "column": 2,
+        "role": "drone"
+      },
+      {
+        "row": 12,
+        "column": 4,
+        "role": "drone"
+      },
+      {
+        "row": 12,
+        "column": 6,
+        "role": "drone"
+      },
+      {
+        "row": 12,
+        "column": 8,
+        "role": "drone"
+      },
+      {
+        "row": 12,
+        "column": 10,
+        "role": "drone"
+      },
+      {
+        "row": 12,
+        "column": 12,
+        "role": "drone"
+      },
+      {
+        "row": 12,
+        "column": 14,
+        "role": "drone"
+      },
+      {
+        "row": 12,
+        "column": 16,
+        "role": "drone"
+      },
+      {
+        "row": 12,
+        "column": 18,
+        "role": "drone"
+      }
+    ],
+    "captiveSlots": [
+      {
+        "row": -4,
+        "column": 8,
+        "captor": 0
+      },
+      {
+        "row": -4,
+        "column": 10,
+        "captor": 1
+      }
+    ]
+  },
+  "paths": {
+    "oracle-trench": {
+      "id": "oracle-trench",
+      "mirror": true,
+      "start": [-16, 32],
+      "segments": [
+        {
+          "type": "bezier",
+          "to": [104, 168],
+          "c1": [56, 48],
+          "c2": [48, 168],
+          "speed": 1.8
+        },
+        {
+          "type": "bezier",
+          "to": [176, 72],
+          "c1": [176, 176],
+          "c2": [192, 112],
+          "speed": 1.8
+        },
+        {
+          "type": "toSlot",
+          "speed": 1.8
+        }
+      ]
+    },
+    "oracle-undertow": {
+      "id": "oracle-undertow",
+      "mirror": true,
+      "start": [16, 304],
+      "segments": [
+        {
+          "type": "bezier",
+          "to": [56, 160],
+          "c1": [8, 240],
+          "c2": [72, 216],
+          "speed": 1.9
+        },
+        {
+          "type": "sine",
+          "amplitude": 14,
+          "wavelength": 56,
+          "duration": 48,
+          "speed": 1.9
+        },
+        {
+          "type": "toSlot",
+          "speed": 1.9
+        }
+      ]
+    }
+  },
+  "stage": {
+    "waves": [
+      {
+        "at": 0,
+        "entryPath": "oracle-trench",
+        "spacing": 14,
+        "slots": [
+          {
+            "alien": "purple",
+            "mirror": false,
+            "trailing": false
+          },
+          {
+            "alien": "purple",
+            "mirror": true,
+            "trailing": false
+          },
+          {
+            "alien": "purple",
+            "mirror": false,
+            "trailing": false
+          },
+          {
+            "alien": "purple",
+            "mirror": true,
+            "trailing": false
+          },
+          {
+            "alien": "purple",
+            "mirror": false,
+            "trailing": false
+          },
+          {
+            "alien": "purple",
+            "mirror": true,
+            "trailing": false
+          }
+        ]
+      },
+      {
+        "at": 190,
+        "entryPath": "oracle-undertow",
+        "spacing": 12,
+        "slots": [
+          {
+            "alien": "green",
+            "mirror": false,
+            "trailing": false
+          },
+          {
+            "alien": "green",
+            "mirror": true,
+            "trailing": false
+          },
+          {
+            "alien": "green",
+            "mirror": false,
+            "trailing": false
+          },
+          {
+            "alien": "green",
+            "mirror": true,
+            "trailing": false
+          },
+          {
+            "alien": "green",
+            "mirror": false,
+            "trailing": false
+          },
+          {
+            "alien": "green",
+            "mirror": true,
+            "trailing": false
+          },
+          {
+            "alien": "green",
+            "mirror": false,
+            "trailing": false
+          },
+          {
+            "alien": "green",
+            "mirror": true,
+            "trailing": false
+          }
+        ]
+      },
+      {
+        "at": 400,
+        "entryPath": "oracle-undertow",
+        "spacing": 11,
+        "slots": [
+          {
+            "alien": "green",
+            "mirror": false,
+            "trailing": false
+          },
+          {
+            "alien": "green",
+            "mirror": true,
+            "trailing": false
+          },
+          {
+            "alien": "green",
+            "mirror": false,
+            "trailing": false
+          },
+          {
+            "alien": "green",
+            "mirror": true,
+            "trailing": false
+          },
+          {
+            "alien": "green",
+            "mirror": false,
+            "trailing": false
+          },
+          {
+            "alien": "green",
+            "mirror": true,
+            "trailing": false
+          },
+          {
+            "alien": "green",
+            "mirror": false,
+            "trailing": false
+          },
+          {
+            "alien": "green",
+            "mirror": true,
+            "trailing": false
+          },
+          {
+            "alien": "green",
+            "mirror": false,
+            "trailing": false
+          },
+          {
+            "alien": "green",
+            "mirror": true,
+            "trailing": false
+          }
+        ]
+      },
+      {
+        "at": 620,
+        "entryPath": "oracle-trench",
+        "spacing": 16,
+        "slots": [
+          {
+            "alien": "pink",
+            "mirror": false,
+            "trailing": false
+          },
+          {
+            "alien": "pink",
+            "mirror": true,
+            "trailing": false
+          }
+        ]
+      }
+    ]
+  }
+}

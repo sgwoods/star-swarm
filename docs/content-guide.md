@@ -92,6 +92,18 @@ the old gate and still being unplayable are each a failure now:
 | An enemy stranded because no slot was free for its role     | `entry`, with the engine's own reason         |
 | A stage that never ends                                     | `finishes`                                    |
 
+One more rule is the gate's own rather than a measured failure, and it is the one a
+hand-fitted or derived entry trips first: **no entering enemy may be more than
+16 px outside the 224×288 playfield, in either axis** — `x` below −16 or above
+240, `y` below −16 or above 304 — on any step of its entry, reported as `entry`
+with the enemy and where it strayed (`checkEntry` in `scripts/playability.ts`). It
+holds for what the stage actually flies, so a path a `mirror` slot flies is held to
+it in reflection: a start at `x` −25 strays on the left and, mirrored, at 249 on
+the right. And because a position is the sprite's top-left corner (§5), the margin
+admits a sprite only just wholly off the left or top edge, but one a further 16 px
+past the right or bottom edge.
+<!-- check:count paths.offScreenMargin 16 rules.playfieldWidth 224 rules.playfieldHeight 288 -->
+
 What the gate measures is a fixed set of seeds and the variant's own personas,
 which is a floor rather than a verdict on the design: a stage can pass it and still
 be dull, unfair or not what was asked for. §10 is the rest.
@@ -331,6 +343,17 @@ generator skips:
 distinct slot indices, with every slot addressing them by index. Sway and breathe
 move those `N + M` numbers and nothing else, which is why a differently shaped
 formation inherits both motions with no new code — and why §7.2 matters.
+
+**Positions.** An enemy's `x, y` is the **top-left corner** of its sprite's square,
+not its centre — 16 px a side in every shipped pack — because `src/render/scene.ts`
+draws an enemy with its sprite's corner there. Every coordinate a pack states for
+an enemy is that corner: a formation slot, a path's `start`, a `bezier` point, a
+`toSlot` target. So the body of a sprite drawn centred in its square sits about
+8 px right of and below the position, a formation symmetric on screen has twin
+slots at `x` and `208 − x` rather than `224 − x`, and a measurement read off a
+frame at the middle of a sprite is 8 px out in both axes until it is moved to the
+corner. `mirror` reflects the position itself about `x` 112, so a mirrored sprite's
+square lands 16 px further right than a reflection of the square would put it.
 
 ## 6. What a layered pack may and may not do
 

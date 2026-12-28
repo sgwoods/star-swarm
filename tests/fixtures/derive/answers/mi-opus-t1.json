@@ -1,0 +1,431 @@
+{
+  "aliens": {
+    "grey": {
+      "role": "drone",
+      "hp": 1,
+      "hitColours": [],
+      "scoreBase": 50,
+      "basis": {
+        "role": "inferred: bottom row of 10 (cols 0-18), like the base drone row; kill values equal the base drone's (50/100) and carry no warden bonus",
+        "hp": "observed: every grey kill was a single event and no grey track changed colour",
+        "scoreBase": "observed: +50 for parked kills (v61, v91, v143, v163) and +100 for moving kills (v25, v34, v53, v211, v236, v257), i.e. 50 x movingMultiplier 2"
+      }
+    },
+    "purple": {
+      "role": "wing",
+      "hp": 1,
+      "hitColours": [],
+      "scoreBase": 80,
+      "basis": {
+        "role": "inferred: one row of 8 at cols 2-16 like the base wing rows; 80/160 is the base wing's value",
+        "hp": "observed: single-hit kills and no colour change on any purple track",
+        "scoreBase": "observed: +80 parked (v135, v145, v152, v245, v269, v281) and +160 moving (v70, v220)"
+      }
+    },
+    "orange": {
+      "role": "warden",
+      "hp": 1,
+      "hitColours": [],
+      "scoreBase": 100,
+      "basis": {
+        "role": "inferred: +300 for the kill during entry (v136) = 2 x 100 plus escortBonus.byEscortCount[0] = 100. The inherited rules pay that bonus only to role warden, and every warden counts as launched with 0 escorts on its first entry. Oranges also sit in the top two rows",
+        "hp": "observed: one shot killed the parked orange at v153 (+100 at v154). No orange went through a hit colour; its only change, the hatch into red, happens with no shot nearby",
+        "scoreBase": "observed: +100 for both parked kills (v154, v178)"
+      }
+    },
+    "red": {
+      "role": "warden",
+      "hp": 1,
+      "hitColours": [],
+      "scoreBase": 160,
+      "basis": {
+        "role": "inferred + prior: red is orange's hatch (transform) form, takes the orange's warden slot back after re-entering and dives from it. 420 = warden 2 x 160 + 100 bonus. A non-warden with base 210 fits the kills equally well; I picked warden/160 as the rounder, arcade-like value (prior)",
+        "hp": "observed: one shot killed the diving red at v292; red tracks never change colour",
+        "scoreBase": "observed: +420 for all three kills, all while diving (v293, v317, v322); 160 follows from the warden rule (210 if not a warden)"
+      }
+    }
+  },
+  "formationId": "mirage24",
+  "formation": {
+    "grid": {
+      "originX": 32,
+      "originY": 40,
+      "columnSpacing": 8,
+      "rowSpacing": 20
+    },
+    "slots": [
+      {
+        "row": 0,
+        "column": 6,
+        "role": "warden"
+      },
+      {
+        "row": 0,
+        "column": 12,
+        "role": "warden"
+      },
+      {
+        "row": 1,
+        "column": 2,
+        "role": "warden"
+      },
+      {
+        "row": 1,
+        "column": 8,
+        "role": "warden"
+      },
+      {
+        "row": 1,
+        "column": 10,
+        "role": "warden"
+      },
+      {
+        "row": 1,
+        "column": 16,
+        "role": "warden"
+      },
+      {
+        "row": 2,
+        "column": 2,
+        "role": "wing"
+      },
+      {
+        "row": 2,
+        "column": 4,
+        "role": "wing"
+      },
+      {
+        "row": 2,
+        "column": 6,
+        "role": "wing"
+      },
+      {
+        "row": 2,
+        "column": 8,
+        "role": "wing"
+      },
+      {
+        "row": 2,
+        "column": 10,
+        "role": "wing"
+      },
+      {
+        "row": 2,
+        "column": 12,
+        "role": "wing"
+      },
+      {
+        "row": 2,
+        "column": 14,
+        "role": "wing"
+      },
+      {
+        "row": 2,
+        "column": 16,
+        "role": "wing"
+      },
+      {
+        "row": 3,
+        "column": 0,
+        "role": "drone"
+      },
+      {
+        "row": 3,
+        "column": 2,
+        "role": "drone"
+      },
+      {
+        "row": 3,
+        "column": 4,
+        "role": "drone"
+      },
+      {
+        "row": 3,
+        "column": 6,
+        "role": "drone"
+      },
+      {
+        "row": 3,
+        "column": 8,
+        "role": "drone"
+      },
+      {
+        "row": 3,
+        "column": 10,
+        "role": "drone"
+      },
+      {
+        "row": 3,
+        "column": 12,
+        "role": "drone"
+      },
+      {
+        "row": 3,
+        "column": 14,
+        "role": "drone"
+      },
+      {
+        "row": 3,
+        "column": 16,
+        "role": "drone"
+      },
+      {
+        "row": 3,
+        "column": 18,
+        "role": "drone"
+      }
+    ],
+    "captiveSlots": []
+  },
+  "paths": {
+    "grey-entry": {
+      "id": "grey-entry",
+      "mirror": true,
+      "start": [-16, 44],
+      "segments": [
+        {
+          "type": "bezier",
+          "to": [79, 152],
+          "c1": [49, 54],
+          "c2": [24, 149],
+          "speed": 1.9
+        },
+        {
+          "type": "loop",
+          "radius": 20,
+          "turns": 1,
+          "dir": "ccw"
+        },
+        {
+          "type": "toSlot"
+        }
+      ]
+    },
+    "purple-entry": {
+      "id": "purple-entry",
+      "mirror": true,
+      "start": [66, -16],
+      "segments": [
+        {
+          "type": "bezier",
+          "to": [162, 119.5],
+          "c1": [88, 101.3],
+          "c2": [158.2, 52.9],
+          "speed": 1.8
+        },
+        {
+          "type": "arc",
+          "radius": 25,
+          "degrees": 183,
+          "dir": "cw"
+        },
+        {
+          "type": "toSlot",
+          "speed": 1.7
+        }
+      ]
+    },
+    "orange-entry": {
+      "id": "orange-entry",
+      "mirror": true,
+      "start": [31, 304],
+      "segments": [
+        {
+          "type": "line",
+          "to": [33, 304],
+          "speed": 1.9
+        },
+        {
+          "type": "bezier",
+          "to": [96, 168],
+          "c1": [15, 231],
+          "c2": [104, 225],
+          "speed": 1.9
+        },
+        {
+          "type": "sine",
+          "amplitude": 10,
+          "wavelength": 48,
+          "duration": 40
+        },
+        {
+          "type": "toSlot"
+        }
+      ]
+    }
+  },
+  "stage": {
+    "waves": [
+      {
+        "at": 0,
+        "entryPath": "grey-entry",
+        "spacing": 12,
+        "slots": [
+          {
+            "alien": "grey",
+            "mirror": false,
+            "trailing": false,
+            "home": 14
+          },
+          {
+            "alien": "grey",
+            "mirror": true,
+            "trailing": false,
+            "home": 23
+          },
+          {
+            "alien": "grey",
+            "mirror": false,
+            "trailing": false,
+            "home": 15
+          },
+          {
+            "alien": "grey",
+            "mirror": true,
+            "trailing": false,
+            "home": 22
+          },
+          {
+            "alien": "grey",
+            "mirror": false,
+            "trailing": false,
+            "home": 16
+          },
+          {
+            "alien": "grey",
+            "mirror": true,
+            "trailing": false,
+            "home": 21
+          },
+          {
+            "alien": "grey",
+            "mirror": false,
+            "trailing": false,
+            "home": 17
+          },
+          {
+            "alien": "grey",
+            "mirror": true,
+            "trailing": false,
+            "home": 20
+          },
+          {
+            "alien": "grey",
+            "mirror": false,
+            "trailing": false,
+            "home": 18
+          },
+          {
+            "alien": "grey",
+            "mirror": true,
+            "trailing": false,
+            "home": 19
+          }
+        ]
+      },
+      {
+        "at": 200,
+        "entryPath": "purple-entry",
+        "spacing": 12,
+        "slots": [
+          {
+            "alien": "purple",
+            "mirror": false,
+            "trailing": false,
+            "home": 6
+          },
+          {
+            "alien": "purple",
+            "mirror": true,
+            "trailing": false,
+            "home": 13
+          },
+          {
+            "alien": "purple",
+            "mirror": false,
+            "trailing": false,
+            "home": 7
+          },
+          {
+            "alien": "purple",
+            "mirror": true,
+            "trailing": false,
+            "home": 12
+          },
+          {
+            "alien": "purple",
+            "mirror": false,
+            "trailing": false,
+            "home": 8
+          },
+          {
+            "alien": "purple",
+            "mirror": true,
+            "trailing": false,
+            "home": 11
+          },
+          {
+            "alien": "purple",
+            "mirror": false,
+            "trailing": false,
+            "home": 9
+          },
+          {
+            "alien": "purple",
+            "mirror": true,
+            "trailing": false,
+            "home": 10
+          }
+        ]
+      },
+      {
+        "at": 380,
+        "entryPath": "orange-entry",
+        "spacing": 14,
+        "slots": [
+          {
+            "alien": "orange",
+            "mirror": false,
+            "trailing": false,
+            "home": 2
+          },
+          {
+            "alien": "orange",
+            "mirror": true,
+            "trailing": false,
+            "home": 5
+          },
+          {
+            "alien": "orange",
+            "mirror": false,
+            "trailing": false,
+            "home": 3
+          },
+          {
+            "alien": "orange",
+            "mirror": true,
+            "trailing": false,
+            "home": 4
+          },
+          {
+            "alien": "orange",
+            "mirror": false,
+            "trailing": false,
+            "home": 0
+          },
+          {
+            "alien": "orange",
+            "mirror": true,
+            "trailing": false,
+            "home": 1
+          }
+        ]
+      }
+    ]
+  },
+  "basis": {
+    "formation": "observed: rest anchors after removing the sway. Orange seen at (80,40), (128,40), (48,60), (112,60), (160,60); (96,60) inferred as the mirror of (112,60) for the orange killed on entry. Purple seen at cols 2,4,8,10,12,14,16; col 6 inferred (killed on entry, v70). Grey seen at cols 0,4,8,12,14,16,18; cols 2,6,10 inferred from the three greys killed before settling, each heading for that slot. The breathe moved rows 0/+4/+11/+18 and columns -32..+32 by index, so the axes are 10 columns and 4 rows with no captive row. No capture was attempted on any warden dive, so captiveSlots is empty (inferred)",
+    "waves": "inferred from per-entrant launch times, measured by arc-length timing of the tracks. Each pair (left unmirrored + right mirrored) launches within about 1 step. True-step launches: grey L 4,14,24,38,48 / R 1,15,25,39,49; purple L 202,212,226,236 / R +1; orange L 382,396,410 / R +1. The alternating 10/14 gaps are spacing 12 plus a 4-step enemy round-robin (index = wave order, unmirrored slot first). That model also explains grey L1's late start and gives purple at = 200 exactly. Orange gaps 14/14 give spacing 14 (15 also fits). Orange at = 380 goes with the off-screen start I chose; only the visible timing is measured. Homes come from where each entrant settled: unmirrored entrants take the left slots outer to inner, mirrored ones the mirror-image slots",
+    "paths": "observed + fitted: three new paths. Base paths all enter from the side and none loops, so none matches. Fitted by least squares to anchors (track/object centre - 7.5), then checked with tools/sample-path.mjs for all 24 entrants against objects.csv to v150: mean error 0.30 / 0.84 / 0.36 px. grey: top-left entry curving through the bottom, one full ccw loop of radius 20, 1.9 px/step. purple: top entry crossing the centre line, cw arc of radius 25 ending heading up at x 112, toSlot 1.7. orange: starts 16 px below the bottom edge at y 304 with a 2 px off-screen lead-in at y 304, then a bezier and a sine weave (amplitude 10, wavelength 48, 40 frames), 1.9. All off-screen starts are exactly 16 px outside (x -16, y -16, y 304) and are my choice"
+  }
+}

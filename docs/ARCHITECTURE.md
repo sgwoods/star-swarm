@@ -120,19 +120,21 @@ end on Node 25.9.0, where the whole check suite below passes.
 
 ### The commands
 
-| Command                  | What it does                                                                                                |
-| ------------------------ | ----------------------------------------------------------------------------------------------------------- |
-| `npm run dev`            | Vite dev server, with the `/lab` route (see [§4.3](#43-lab)); `-- --status` reports every project's servers |
-| `npm run build`          | Typecheck, then build to `dist/`                                                                            |
-| `npm run preview`        | Serve the built bundle on a free port of the block                                                          |
-| `npm run lint`           | ESLint and Prettier                                                                                         |
-| `npm run typecheck`      | `tsc --noEmit`                                                                                              |
-| `npm test`               | Vitest: the `unit` and `sim` suites, both headless                                                          |
-| `npm run test:e2e`       | Playwright against the dev server                                                                           |
-| `npm run validate-packs` | Schema-, reference- and playability-check `packs/`, `variants/` and `shelf/`                                |
-| `npm run sprite-sheet`   | Render a pack's art to `docs/media/classic-sprite-sheet.png`                                                |
-| `npm run capture`        | Render a replay to a GIF or MP4 through the real game (see [§4.3](#43-lab))                                 |
-| `npm run record`         | Record a live run's inputs to a replay log (see [§4.3](#43-lab))                                            |
+| Command                  | What it does                                                                                                   |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------- |
+| `npm run dev`            | Vite dev server, with the `/lab` route (see [§4.3](#43-lab)); `-- --status` reports every project's servers    |
+| `npm run build`          | Typecheck, then build to `dist/`                                                                               |
+| `npm run preview`        | Serve the built bundle on a free port of the block                                                             |
+| `npm run lint`           | ESLint and Prettier                                                                                            |
+| `npm run typecheck`      | `tsc --noEmit`                                                                                                 |
+| `npm test`               | Vitest: the `unit` and `sim` suites, both headless                                                             |
+| `npm run test:e2e`       | Playwright against the dev server                                                                              |
+| `npm run validate-packs` | Schema-, reference- and playability-check `packs/`, `variants/` and `shelf/`                                   |
+| `npm run sprite-sheet`   | Render a pack's art to `docs/media/classic-sprite-sheet.png`                                                   |
+| `npm run capture`        | Render a replay to a GIF or MP4 through the real game (see [§4.3](#43-lab))                                    |
+| `npm run record`         | Record a live run's inputs to a replay log (see [§4.3](#43-lab))                                               |
+| `npm run derive`         | Derive a stage from a committed clip, with a model in the loop (see [§4.8](#48-deriving-a-stage-from-footage)) |
+| `npm run derive:score`   | Score a derived stage against the true one (see [§4.8](#48-deriving-a-stage-from-footage))                     |
 
 CI runs lint, typecheck, both test suites, pack validation, the build and the
 Playwright smoke test on every push and pull request.
@@ -1504,6 +1506,80 @@ shelf, because what is on it changes with every accepted submission.
 `tests/sim/validate-packs-playability.test.ts` runs the script over the shipped
 tree, which passes, and over `tests/fixtures/unplayable/` layered on Classic,
 which loads cleanly and fails for being unplayable.
+
+### 4.8 Deriving a stage from footage
+
+`npm run derive` turns footage of a stage into the content that plays it: the
+formation, the entry waves, the entry paths, and the role, hit points and score of
+each enemy. A model derives it, and the pipeline checks every answer and sends the
+findings back:
+
+```
+npm run derive -- --footage docs/media/m4-forge.gif --stage reef-1
+npm run derive:score -- .scratch/derive/<run>
+```
+
+| Step            | What happens                                                                                                                                                                                    | Where                                                 |
+| --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
+| the kit         | the stage's frames at 2x, a contact sheet, the schema, a redacted content guide, platform notes, the base pack, the engine's path sampler and a task sheet, in a directory outside the checkout | `scripts/derive/kit.ts`, `scripts/derive/task.ts`     |
+| the model       | the Claude Code CLI, headless, under the login of whoever runs the command; `--model` chooses it, Opus by default                                                                               | `scripts/derive/model.ts`                             |
+| the assembler   | the answer becomes an overlay pack on the base pack, enemies named by colour and the supplied documents renamed to match                                                                        | `scripts/derive/assemble.ts`                          |
+| the gate        | the loader and the entry checks in process, then `npm run validate-packs` on the assembled tree; its lines go back verbatim                                                                     | `scripts/derive/gate.ts`                              |
+| the self-flight | the stage flown with the dives held off, against the points the model says it measured, on the time base it says it used                                                                        | `scripts/derive/self-flight.ts`                       |
+| the priors      | every value footage cannot settle must be listed in the answer's `priors`, with what it rests on                                                                                                | `scripts/derive/unobservable.ts`                      |
+| the repair      | any finding resumes the same session with all of them, up to `--max-repairs` rounds                                                                                                             | `scripts/derive/pipeline.ts`                          |
+| the score       | after the last round, the result against the true stage                                                                                                                                         | `scripts/derive/score.ts`, `scripts/derive/flight.ts` |
+
+A run writes everything to `.scratch/derive/<stage>-<time>/`: each round's prompt,
+reply, assembled tree, gate output, self-flight and priors report, the model's
+`stream-json` transcript, then `run.json` (tokens, cost, time, and an audit of
+every file the model read and command it ran), `score.json` and `report.md`.
+`--answer <file>` replays recorded replies through the same loop with no model.
+
+**The kit is blind, and that is checked.** `leakScan` reads every text file in
+the kit for the true pack's id and name, its variant's id and name, and the id of
+every document it ships that the base pack does not, and `buildKit` fails on a hit.
+The guide's redactions are rules that must each match once, so a guide edit that
+moves one fails the kit rather than leaking. The kit sits outside the checkout
+because a session started inside it is told the repository's status and recent
+commits, which name the packs. A repair message is built from the derived tree and
+the answer alone, so it cannot leak either (`tests/sim/derive-loop.test.ts`).
+
+**The model is boxed in by the CLI, not by asking.** `--safe-mode` loads no
+project instructions, skills or hooks; the toolset is `Read` and `Bash`; and
+`--permission-mode dontAsk` refuses every call not allowed in advance. Reads in the
+kit need no permission and reads outside it are refused; `Bash` runs text tools
+whose paths the CLI checks against the kit, and `node` only as the kit's sampler,
+which itself reads no file outside the kit. An interpreter running inline code is
+not path-checked, so none is allowed.
+
+**The score is the scouts' benchmark.** Fields are scored exactly, as fixed before
+any answer was: aliens, formation rest positions, and wave timing, spacing, flags
+and path starts, with an observable variant that leaves out the spacing of a wave
+that never applies it. Trajectories fly both stages on one seed and match enemies
+by type each step: the visible-only entry error with the dives held off is the
+headline, and the dive phase is flown armed. Paths are compared mirror-free, and
+mirrored pairs pair-level, because a path authored as the truth's reflection with
+inverted flags, or a crossing pair read as not crossing, flies the same curves.
+`tests/sim/derive-score.test.ts` holds the harness to the numbers the scouts
+published for their recorded answers, which live in `tests/fixtures/derive/`.
+
+Its limits, as built:
+
+- **A footage entry is written by somebody who has seen the truth.** Where a
+  clip's stage begins and ends, and which on-screen colour is which enemy's art,
+  are hand-measured once in `scripts/derive/footage.ts`, which holds each entry to
+  its clip's SHA-256. Two clips have entries, stage 1 of Deep Sea and of Mirage.
+- **Only the entry choreography is derived.** Sprites, sounds, dives, fire,
+  abilities and the rules are supplied from the true pack, under colour names.
+- **The self-flight checks consistency, not truth.** It proves the stage flies
+  through the model's own measurements; a mismeasured point fitted exactly passes.
+- **The four unobservable classes are the ones the scouts found**: captive slots,
+  a lone pair's spacing, an off-screen start, and which side a crossing pair ends
+  on. Each is detected from the answer, and the list is not proven complete.
+- **Nothing here runs a model in CI.** The tests drive the loop with recorded
+  replies, and a live run spends the account's usage at the rate the report
+  records.
 
 ---
 

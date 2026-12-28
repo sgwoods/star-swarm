@@ -1,0 +1,409 @@
+{
+  "aliens": {
+    "purple": {
+      "role": "wing",
+      "hp": 1,
+      "hitColours": [],
+      "scoreBase": 90,
+      "basis": {
+        "role": "inferred: second row, directly under the 2-hp top row; breathe row index 2 like Classic's wing rows; score sits between green and pink; partly prior",
+        "hp": "observed/inferred: each of 6 kills is a single score event with no colour change",
+        "scoreBase": "observed: parked kills +90 (v43, v71, and the purple half of +150 at v178); kills while entering +180 x3 = 90 x movingMultiplier 2"
+      }
+    },
+    "green": {
+      "role": "drone",
+      "hp": 1,
+      "hitColours": [],
+      "scoreBase": 60,
+      "basis": {
+        "role": "inferred: bottom two rows (10 + 8, Classic drone and wing column layout); breathe row indices 3 and 4; lowest score; dives after settle; partly prior",
+        "hp": "observed/inferred: 18 kills, each a single event, no colour change",
+        "scoreBase": "observed: parked kills +60 (many); entering kills +120 (v62, and the green half of +180 at v100); a returning green +60 (v207)"
+      }
+    },
+    "pink": {
+      "role": "warden",
+      "hp": 2,
+      "hitColours": ["cyan"],
+      "scoreBase": 170,
+      "basis": {
+        "role": "inferred: top row, 2 hits with a colour change (Classic's warden pattern); breathe row index 1 implies a captive row above; partly prior",
+        "hp": "observed: the left pink turned cyan at kit v118 when shot, with no score, then died to a later hit; the last pink's apparent one-hit death is taken as a double shot within one frame",
+        "scoreBase": "observed: a parked cyan kill paid +170 (v149); a returning pink paid +170 (v222). A returning green paid base value, so returns are not doubled"
+      }
+    }
+  },
+  "formationId": "swarm26",
+  "formation": {
+    "grid": {
+      "originX": 32,
+      "originY": 40,
+      "columnSpacing": 8,
+      "rowSpacing": 20
+    },
+    "slots": [
+      {
+        "row": 2,
+        "column": 4,
+        "role": "wing"
+      },
+      {
+        "row": 2,
+        "column": 6,
+        "role": "wing"
+      },
+      {
+        "row": 2,
+        "column": 8,
+        "role": "wing"
+      },
+      {
+        "row": 2,
+        "column": 10,
+        "role": "wing"
+      },
+      {
+        "row": 2,
+        "column": 12,
+        "role": "wing"
+      },
+      {
+        "row": 2,
+        "column": 14,
+        "role": "wing"
+      },
+      {
+        "row": 3,
+        "column": 2,
+        "role": "drone"
+      },
+      {
+        "row": 3,
+        "column": 4,
+        "role": "drone"
+      },
+      {
+        "row": 3,
+        "column": 6,
+        "role": "drone"
+      },
+      {
+        "row": 3,
+        "column": 8,
+        "role": "drone"
+      },
+      {
+        "row": 3,
+        "column": 10,
+        "role": "drone"
+      },
+      {
+        "row": 3,
+        "column": 12,
+        "role": "drone"
+      },
+      {
+        "row": 3,
+        "column": 14,
+        "role": "drone"
+      },
+      {
+        "row": 3,
+        "column": 16,
+        "role": "drone"
+      },
+      {
+        "row": 4,
+        "column": 0,
+        "role": "drone"
+      },
+      {
+        "row": 4,
+        "column": 2,
+        "role": "drone"
+      },
+      {
+        "row": 4,
+        "column": 4,
+        "role": "drone"
+      },
+      {
+        "row": 4,
+        "column": 6,
+        "role": "drone"
+      },
+      {
+        "row": 4,
+        "column": 8,
+        "role": "drone"
+      },
+      {
+        "row": 4,
+        "column": 10,
+        "role": "drone"
+      },
+      {
+        "row": 4,
+        "column": 12,
+        "role": "drone"
+      },
+      {
+        "row": 4,
+        "column": 14,
+        "role": "drone"
+      },
+      {
+        "row": 4,
+        "column": 16,
+        "role": "drone"
+      },
+      {
+        "row": 4,
+        "column": 18,
+        "role": "drone"
+      },
+      {
+        "row": 1,
+        "column": 8,
+        "role": "warden"
+      },
+      {
+        "row": 1,
+        "column": 10,
+        "role": "warden"
+      }
+    ],
+    "captiveSlots": [
+      {
+        "row": 0,
+        "column": 8,
+        "captor": 24
+      },
+      {
+        "row": 0,
+        "column": 10,
+        "captor": 25
+      }
+    ]
+  },
+  "paths": {
+    "entry-top-swoop": {
+      "id": "entry-top-swoop",
+      "mirror": true,
+      "start": [-16, 32],
+      "segments": [
+        {
+          "type": "bezier",
+          "to": [104, 168],
+          "c1": [56, 48],
+          "c2": [48, 172],
+          "speed": 1.8
+        },
+        {
+          "type": "bezier",
+          "to": [176, 72],
+          "c1": [176, 176],
+          "c2": [192, 114],
+          "speed": 1.8
+        },
+        {
+          "type": "toSlot",
+          "speed": 1.8
+        }
+      ]
+    },
+    "entry-bottom-weave": {
+      "id": "entry-bottom-weave",
+      "mirror": true,
+      "start": [12, 288],
+      "segments": [
+        {
+          "type": "bezier",
+          "to": [56, 160],
+          "c1": [26, 230],
+          "c2": [70, 209],
+          "speed": 1.9
+        },
+        {
+          "type": "sine",
+          "amplitude": 14,
+          "wavelength": 56,
+          "duration": 48,
+          "speed": 1.9
+        },
+        {
+          "type": "toSlot",
+          "speed": 1.9
+        }
+      ]
+    }
+  },
+  "stage": {
+    "waves": [
+      {
+        "at": 0,
+        "entryPath": "entry-top-swoop",
+        "spacing": 13,
+        "slots": [
+          {
+            "alien": "purple",
+            "mirror": false,
+            "trailing": false
+          },
+          {
+            "alien": "purple",
+            "mirror": true,
+            "trailing": false
+          },
+          {
+            "alien": "purple",
+            "mirror": false,
+            "trailing": false
+          },
+          {
+            "alien": "purple",
+            "mirror": true,
+            "trailing": false
+          },
+          {
+            "alien": "purple",
+            "mirror": false,
+            "trailing": false
+          },
+          {
+            "alien": "purple",
+            "mirror": true,
+            "trailing": false
+          }
+        ]
+      },
+      {
+        "at": 197,
+        "entryPath": "entry-bottom-weave",
+        "spacing": 12,
+        "slots": [
+          {
+            "alien": "green",
+            "mirror": false,
+            "trailing": false
+          },
+          {
+            "alien": "green",
+            "mirror": true,
+            "trailing": false
+          },
+          {
+            "alien": "green",
+            "mirror": false,
+            "trailing": false
+          },
+          {
+            "alien": "green",
+            "mirror": true,
+            "trailing": false
+          },
+          {
+            "alien": "green",
+            "mirror": false,
+            "trailing": false
+          },
+          {
+            "alien": "green",
+            "mirror": true,
+            "trailing": false
+          },
+          {
+            "alien": "green",
+            "mirror": false,
+            "trailing": false
+          },
+          {
+            "alien": "green",
+            "mirror": true,
+            "trailing": false
+          }
+        ]
+      },
+      {
+        "at": 407,
+        "entryPath": "entry-bottom-weave",
+        "spacing": 11,
+        "slots": [
+          {
+            "alien": "green",
+            "mirror": false,
+            "trailing": false
+          },
+          {
+            "alien": "green",
+            "mirror": true,
+            "trailing": false
+          },
+          {
+            "alien": "green",
+            "mirror": false,
+            "trailing": false
+          },
+          {
+            "alien": "green",
+            "mirror": true,
+            "trailing": false
+          },
+          {
+            "alien": "green",
+            "mirror": false,
+            "trailing": false
+          },
+          {
+            "alien": "green",
+            "mirror": true,
+            "trailing": false
+          },
+          {
+            "alien": "green",
+            "mirror": false,
+            "trailing": false
+          },
+          {
+            "alien": "green",
+            "mirror": true,
+            "trailing": false
+          },
+          {
+            "alien": "green",
+            "mirror": false,
+            "trailing": false
+          },
+          {
+            "alien": "green",
+            "mirror": true,
+            "trailing": false
+          }
+        ]
+      },
+      {
+        "at": 617,
+        "entryPath": "entry-top-swoop",
+        "spacing": 13,
+        "slots": [
+          {
+            "alien": "pink",
+            "mirror": false,
+            "trailing": false
+          },
+          {
+            "alien": "pink",
+            "mirror": true,
+            "trailing": false
+          }
+        ]
+      }
+    ]
+  },
+  "basis": {
+    "formation": "Observed: settled rows at body-centre y 67/87.5/107.5/127.5, giving anchors 60/80/100/120 (20 px apart); columns on a 16 px pitch on Classic's x grid 32+8c. Rest positions come from removing the fitted sway. Observed occupied columns: pink c8,c10; purple c6,c8,c10; row 3 c2-c12,c16; row 4 c0,c4-c18. Inferred: purple c4,c12,c14, row-3 c14 and row-4 c2 belong to aliens killed before arriving, placed by left-to-right claim order and symmetry. When breathing starts (helper v171) the rows move 4/11/18/25 px and the columns up to +32, so the rows are breathe indices 1-4 of a 10-column axis. That implies a row at index 0, which I read as captive slots above the two wardens. The captive row's y (40) is prior. Slots are listed in fill order (wing, drone row 3, drone row 4, warden) so that slot index equals spawn order.",
+    "waves": "Observed: wave 1 is 3 left/right pairs of purple from the top sides; wave 2 is 4 pairs of green from the bottom corners, filling row 3; wave 3 is 5 pairs of green, filling row 4; wave 4 is 1 pair of pink. [left, right] order is confirmed by where each alien settled. Inferred: at and spacing come from per-alien launch times fitted on the tracks (sway time base, wave 1 at 0) and from the launch-phase rule step = (index+3) mod 4, which reproduces every observed within-pair offset and every 10/14 gap. Waves 2 and 3 could also be at 193 and 403 because the start below the screen is unseen; I chose 197/407 because they give gaps of 210 with 617. Wave 4 could be 617-619 with identical flight under the rule. Wave 4's spacing has no effect.",
+    "paths": "Fitted to the tracks and checked with tools/sample-path.mjs. entry-top-swoop: from top-left down to the bottom centre, up the right side to a corner at (176,72), then toSlot. Speed 1.8 measured; error about 1.3 px on the curved part across 6 purples; the 2 pinks fly the same path at about 1.5 px. entry-bottom-weave: up from the bottom-left at speed 1.9 (measured), then a sine weave (amplitude ~13.8, wavelength ~55.8, duration ~48, along-track speed 1.9) to an apex near (22,77), then toSlot. A sine fitted better than free beziers (1.5-1.7 vs 2.0 px). The starts are just off screen: (-16,32) is consistent with partial-edge sightings; (12,288) is unobservable and chosen to suit at=197."
+  }
+}

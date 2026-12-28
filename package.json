@@ -21,12 +21,15 @@
     "validate-packs": "tsx scripts/validate-packs.ts",
     "sprite-sheet": "tsx scripts/sprite-contact-sheet.ts",
     "capture": "tsx scripts/capture.ts",
-    "record": "tsx scripts/record.ts"
+    "record": "tsx scripts/record.ts",
+    "derive": "tsx scripts/derive.ts",
+    "derive:score": "tsx scripts/derive-score.ts"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.63.0",
     "@types/node": "^22.20.4",
+    "esbuild": "^0.28.2",
     "eslint": "^10.11.0",
     "eslint-config-prettier": "^10.1.8",
     "prettier": "^3.9.9",

@@ -1,0 +1,424 @@
+{
+  "aliens": {
+    "purple": {
+      "role": "wing",
+      "hp": 1,
+      "hitColours": [],
+      "scoreBase": 90,
+      "basis": {
+        "role": "inferred: row of 6 directly under the 2-hit top row, middle score; this is where classic puts wings, inside the warden escort window (offsets row+1)",
+        "hp": "observed: one shot kills it, with no colour change (v018-v024, v044, v072)",
+        "scoreBase": "observed: +90 for kills in formation (v043->v044, v071->v072); +180 for kills during entry, i.e. doubled while moving"
+      }
+    },
+    "green": {
+      "role": "drone",
+      "hp": 1,
+      "hitColours": [],
+      "scoreBase": 60,
+      "basis": {
+        "role": "inferred: lowest score, fills the two big lower rows (8 + 10), like classic drones",
+        "hp": "observed: one shot kills it",
+        "scoreBase": "observed: +60 in formation in both rows (v069->v070, v122->v124); +120 for one killed in flight (v063->v064)"
+      }
+    },
+    "pink": {
+      "role": "warden",
+      "hp": 2,
+      "hitColours": ["cyan"],
+      "scoreBase": 170,
+      "basis": {
+        "role": "inferred: the only 2-hit type, top row of 2, highest score; matches classic warden (hp 2 with a hit sprite)",
+        "hp": "observed: hit at v117, shows cyan from v118 with no score change, killed by a later hit",
+        "scoreBase": "observed: +170 when the cyan (damaged) pink was killed settled in its slot (v149->v150); +170 again when the last pink was killed while re-entering (v218->v224)"
+      }
+    }
+  },
+  "formationId": "swarm26",
+  "formation": {
+    "grid": {
+      "originX": 32,
+      "originY": 60,
+      "columnSpacing": 16,
+      "rowSpacing": 20
+    },
+    "slots": [
+      {
+        "row": 0,
+        "column": 4,
+        "role": "warden"
+      },
+      {
+        "row": 0,
+        "column": 5,
+        "role": "warden"
+      },
+      {
+        "row": 1,
+        "column": 2,
+        "role": "wing"
+      },
+      {
+        "row": 1,
+        "column": 3,
+        "role": "wing"
+      },
+      {
+        "row": 1,
+        "column": 4,
+        "role": "wing"
+      },
+      {
+        "row": 1,
+        "column": 5,
+        "role": "wing"
+      },
+      {
+        "row": 1,
+        "column": 6,
+        "role": "wing"
+      },
+      {
+        "row": 1,
+        "column": 7,
+        "role": "wing"
+      },
+      {
+        "row": 2,
+        "column": 1,
+        "role": "drone"
+      },
+      {
+        "row": 2,
+        "column": 2,
+        "role": "drone"
+      },
+      {
+        "row": 2,
+        "column": 3,
+        "role": "drone"
+      },
+      {
+        "row": 2,
+        "column": 4,
+        "role": "drone"
+      },
+      {
+        "row": 2,
+        "column": 5,
+        "role": "drone"
+      },
+      {
+        "row": 2,
+        "column": 6,
+        "role": "drone"
+      },
+      {
+        "row": 2,
+        "column": 7,
+        "role": "drone"
+      },
+      {
+        "row": 2,
+        "column": 8,
+        "role": "drone"
+      },
+      {
+        "row": 3,
+        "column": 0,
+        "role": "drone"
+      },
+      {
+        "row": 3,
+        "column": 1,
+        "role": "drone"
+      },
+      {
+        "row": 3,
+        "column": 2,
+        "role": "drone"
+      },
+      {
+        "row": 3,
+        "column": 3,
+        "role": "drone"
+      },
+      {
+        "row": 3,
+        "column": 4,
+        "role": "drone"
+      },
+      {
+        "row": 3,
+        "column": 5,
+        "role": "drone"
+      },
+      {
+        "row": 3,
+        "column": 6,
+        "role": "drone"
+      },
+      {
+        "row": 3,
+        "column": 7,
+        "role": "drone"
+      },
+      {
+        "row": 3,
+        "column": 8,
+        "role": "drone"
+      },
+      {
+        "row": 3,
+        "column": 9,
+        "role": "drone"
+      }
+    ],
+    "captiveSlots": []
+  },
+  "paths": {
+    "entry-u-dip": {
+      "id": "entry-u-dip",
+      "mirror": true,
+      "start": [-16, 32],
+      "segments": [
+        {
+          "type": "bezier",
+          "c1": [57, 47],
+          "c2": [46, 168],
+          "to": [106, 168],
+          "speed": 1.81
+        },
+        {
+          "type": "bezier",
+          "c1": [179, 174],
+          "c2": [191, 109],
+          "to": [177, 72],
+          "speed": 1.81
+        },
+        {
+          "type": "toSlot",
+          "speed": 1.81
+        }
+      ]
+    },
+    "entry-weave-up": {
+      "id": "entry-weave-up",
+      "mirror": true,
+      "start": [16, 296],
+      "segments": [
+        {
+          "type": "bezier",
+          "c1": [-2.2, 262.6],
+          "c2": [71.9, 213.8],
+          "to": [56.4, 160.4],
+          "speed": 1.89
+        },
+        {
+          "type": "sine",
+          "amplitude": 13.3,
+          "wavelength": 56.9,
+          "duration": 49,
+          "speed": 1.89
+        },
+        {
+          "type": "toSlot",
+          "speed": 1.89
+        }
+      ]
+    }
+  },
+  "stage": {
+    "waves": [
+      {
+        "at": 0,
+        "entryPath": "entry-u-dip",
+        "spacing": 12,
+        "slots": [
+          {
+            "alien": "purple",
+            "mirror": false,
+            "trailing": false,
+            "home": 2
+          },
+          {
+            "alien": "purple",
+            "mirror": true,
+            "trailing": false,
+            "home": 3
+          },
+          {
+            "alien": "purple",
+            "mirror": false,
+            "trailing": false,
+            "home": 4
+          },
+          {
+            "alien": "purple",
+            "mirror": true,
+            "trailing": false,
+            "home": 5
+          },
+          {
+            "alien": "purple",
+            "mirror": false,
+            "trailing": false,
+            "home": 6
+          },
+          {
+            "alien": "purple",
+            "mirror": true,
+            "trailing": false,
+            "home": 7
+          }
+        ]
+      },
+      {
+        "at": 190,
+        "entryPath": "entry-weave-up",
+        "spacing": 12,
+        "slots": [
+          {
+            "alien": "green",
+            "mirror": false,
+            "trailing": false,
+            "home": 8
+          },
+          {
+            "alien": "green",
+            "mirror": true,
+            "trailing": false,
+            "home": 9
+          },
+          {
+            "alien": "green",
+            "mirror": false,
+            "trailing": false,
+            "home": 10
+          },
+          {
+            "alien": "green",
+            "mirror": true,
+            "trailing": false,
+            "home": 11
+          },
+          {
+            "alien": "green",
+            "mirror": false,
+            "trailing": false,
+            "home": 12
+          },
+          {
+            "alien": "green",
+            "mirror": true,
+            "trailing": false,
+            "home": 13
+          },
+          {
+            "alien": "green",
+            "mirror": false,
+            "trailing": false,
+            "home": 14
+          },
+          {
+            "alien": "green",
+            "mirror": true,
+            "trailing": false,
+            "home": 15
+          }
+        ]
+      },
+      {
+        "at": 400,
+        "entryPath": "entry-weave-up",
+        "spacing": 12,
+        "slots": [
+          {
+            "alien": "green",
+            "mirror": false,
+            "trailing": false,
+            "home": 16
+          },
+          {
+            "alien": "green",
+            "mirror": true,
+            "trailing": false,
+            "home": 17
+          },
+          {
+            "alien": "green",
+            "mirror": false,
+            "trailing": false,
+            "home": 18
+          },
+          {
+            "alien": "green",
+            "mirror": true,
+            "trailing": false,
+            "home": 19
+          },
+          {
+            "alien": "green",
+            "mirror": false,
+            "trailing": false,
+            "home": 20
+          },
+          {
+            "alien": "green",
+            "mirror": true,
+            "trailing": false,
+            "home": 21
+          },
+          {
+            "alien": "green",
+            "mirror": false,
+            "trailing": false,
+            "home": 22
+          },
+          {
+            "alien": "green",
+            "mirror": true,
+            "trailing": false,
+            "home": 23
+          },
+          {
+            "alien": "green",
+            "mirror": false,
+            "trailing": false,
+            "home": 24
+          },
+          {
+            "alien": "green",
+            "mirror": true,
+            "trailing": false,
+            "home": 25
+          }
+        ]
+      },
+      {
+        "at": 618,
+        "entryPath": "entry-u-dip",
+        "spacing": 12,
+        "slots": [
+          {
+            "alien": "pink",
+            "mirror": false,
+            "trailing": false,
+            "home": 0
+          },
+          {
+            "alien": "pink",
+            "mirror": true,
+            "trailing": false,
+            "home": 1
+          }
+        ]
+      }
+    ]
+  },
+  "basis": {
+    "formation": "observed: 16 px column pitch with column-0 anchor at x=32. The sway turns at about v064, v107 and v150, which puts the purple column's resting anchor at 112, and v170 agrees to within 1 px. Row anchors y=60/80/100/120 are measured from settled sprites (about +-1 px) and agree with the path fits (purple 80.6, middle green 100, pink 59-60). Which slots exist is observed from what got filled: pink above purple column 5 plus column 4; purple survivors at columns 3,4,5; middle row columns 1-8; bottom row columns 0-9. Extending the purple row symmetrically to columns 2-7 for 6 purples is inferred. No captiveSlots is inferred: no capture was seen, and the pink row stayed still when the breathe started (v174-v177), as axis row 0 would.",
+    "waves": "observed: what each wave holds and its left/right pairs (pairs launch on the same frame as mirror images; launches on the same side are 12 steps apart; within a pair the right one starts 0-1 step later). The homes come from where the survivors settled: purple right1 to column 3, left2 to column 4, right2 to column 5; the damaged left pink to column 4; greens alternate left/right into columns 1..8, then the bottom row (checked at v100). Wave 1 at=0 is inferred: the sway's zero phase lines up with the purple launch at about v000.9, with 6.00 steps per video frame. Wave 2 to wave 3 = 210 steps (measured 209.7), observed. Wave 4 at=618 is observed (measured 617.5, pink and purple on the same path). Wave 2 at=190 goes with the start chosen for entry-weave-up; the start is off screen and cannot be seen, so any start between 182 and 191 with a matching start point fits equally.",
+    "paths": "observed: least-squares fits of my frame readings. entry-u-dip uses 93 purple and 41 pink positions, including the toSlot leg with sway (RMS about 2 px). entry-weave-up uses about 150 green positions, including the toSlot legs into the row at y=100 (RMS about 1.6 px). The fitting evaluator was cross-checked against tools/sample-path.mjs, and both documents parse and evaluate there. Using sine for the climbing weave is my choice; any shape that reproduces the measured path would do."
+  }
+}
