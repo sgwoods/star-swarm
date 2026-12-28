@@ -188,7 +188,7 @@ function stamp(now: Date): string {
   return `${String(now.getFullYear())}${pad(now.getMonth() + 1)}${pad(now.getDate())}-${pad(now.getHours())}${pad(now.getMinutes())}${pad(now.getSeconds())}`;
 }
 
-interface Totals {
+export interface Totals {
   inputTokens: number;
   cacheCreationTokens: number;
   cacheReadTokens: number;
@@ -199,14 +199,25 @@ interface Totals {
   turns: number;
 }
 
-function totalsOf(rounds: readonly Round[], seconds: readonly number[]): Totals {
+/**
+ * A run's totals over its rounds. Tokens, turns and time are per round and add
+ * up. Cost does not: a resumed round reports the cost of the whole session so far
+ * (measured: a one-turn repair reported its predecessor's cost plus its own), so
+ * a session's cost is the largest any of its rounds reports.
+ */
+export function totalsOf(rounds: readonly Round[], seconds: readonly number[]): Totals {
+  const bySession = new Map<string, number>();
+  rounds.forEach((round, index) => {
+    const session = round.sessionId ?? `round-${String(index)}`;
+    bySession.set(session, Math.max(bySession.get(session) ?? 0, round.costUsd ?? 0));
+  });
   return {
     inputTokens: rounds.reduce((s, r) => s + r.usage.inputTokens, 0),
     cacheCreationTokens: rounds.reduce((s, r) => s + r.usage.cacheCreationTokens, 0),
     cacheReadTokens: rounds.reduce((s, r) => s + r.usage.cacheReadTokens, 0),
     outputTokens: rounds.reduce((s, r) => s + r.usage.outputTokens, 0),
     finalContextTokens: rounds.at(-1)?.finalContextTokens ?? 0,
-    costUsd: Number(rounds.reduce((s, r) => s + (r.costUsd ?? 0), 0).toFixed(4)),
+    costUsd: Number([...bySession.values()].reduce((s, x) => s + x, 0).toFixed(4)),
     modelSeconds: Number(seconds.reduce((s, x) => s + x, 0).toFixed(1)),
     turns: rounds.reduce((s, r) => s + (r.turns ?? 0), 0),
   };

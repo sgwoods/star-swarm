@@ -4,7 +4,8 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 import { parseScoreArgs } from '../../scripts/derive-score.js';
-import { insideRepo, parseDeriveArgs, replyFromFile } from '../../scripts/derive.js';
+import { insideRepo, parseDeriveArgs, replyFromFile, totalsOf } from '../../scripts/derive.js';
+import { parseStream } from '../../scripts/derive/model.js';
 import { clipHash, FOOTAGE, findFootage } from '../../scripts/derive/footage.js';
 import { REPO_ROOT, useTempDirs } from './helpers/derive.js';
 
@@ -53,6 +54,23 @@ describe('npm run derive', () => {
     writeFileSync(join(dir, 'b.md'), 'text\n```json\n{}\n```');
     expect(replyFromFile(join(dir, 'a.json'))).toBe('```json\n{"aliens": {}}\n```');
     expect(replyFromFile(join(dir, 'b.md'))).toBe('text\n```json\n{}\n```');
+  });
+
+  it('adds tokens over rounds, and counts a resumed session’s cost once', () => {
+    const empty = parseStream('');
+    const round = (sessionId: string, costUsd: number, outputTokens: number) => ({
+      ...empty,
+      sessionId,
+      costUsd,
+      usage: { ...empty.usage, outputTokens },
+    });
+    const totals = totalsOf(
+      [round('a', 4.16, 83_296), round('a', 4.42, 7_495), round('b', 1, 10)],
+      [1018, 60, 5],
+    );
+    expect(totals.outputTokens).toBe(90_801);
+    expect(totals.costUsd).toBe(5.42);
+    expect(totals.modelSeconds).toBe(1083);
   });
 
   it('refuses a kit inside the repository', () => {
