@@ -51,6 +51,7 @@ import {
 } from '../../../src/content/schema.js';
 import { trigTables } from '../../../src/engine/trig.js';
 import { ABILITY_REGISTRY } from '../../../src/sim/abilities/registry.js';
+import { OFF_SCREEN_MARGIN } from '../../../src/sim/paths.js';
 import {
   REVERSE_PIXELS_PER_FRAME,
   SPEED_BYTE_UNIT,
@@ -855,6 +856,15 @@ export function counters(root = REPO_ROOT): ReadonlyMap<string, () => number> {
       },
     ],
     ['rules.respawnFrames', () => classicRules().player.respawnFrames],
+
+    /**
+     * The entry margin and the playfield it is measured from: the one gate rule a
+     * fitted entry trips first, so the content guide states its numbers, and the
+     * derivation pipeline sends them back to a model that strays.
+     */
+    ['paths.offScreenMargin', () => OFF_SCREEN_MARGIN],
+    ['rules.playfieldWidth', () => classicRules().playfield.width],
+    ['rules.playfieldHeight', () => classicRules().playfield.height],
 
     ['classic.formation.slots', () => classicFormation().slots.length],
     ['classic.formation.captiveSlots', () => classicFormation().captiveSlots.length],

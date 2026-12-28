@@ -1,0 +1,438 @@
+{
+  "aliens": {
+    "grey": {
+      "role": "drone",
+      "hp": 1,
+      "hitColours": [],
+      "scoreBase": 50,
+      "basis": {
+        "role": "inferred: base 50 and a 10-wide bottom row, as the base pack's drone",
+        "hp": "observed: every kill one hit, no colour change",
+        "scoreBase": "observed: +50 in formation x4, +100 moving x6"
+      }
+    },
+    "purple": {
+      "role": "wing",
+      "hp": 1,
+      "hitColours": [],
+      "scoreBase": 80,
+      "basis": {
+        "role": "inferred: base 80 and an 8-wide second row, as the base pack's wing",
+        "hp": "observed",
+        "scoreBase": "observed: +80 in formation x6, +160 moving x2"
+      }
+    },
+    "orange": {
+      "role": "warden",
+      "hp": 1,
+      "hitColours": [],
+      "scoreBase": 100,
+      "basis": {
+        "role": "inferred: shot while entering = 300 = 2x100 + escortBonus[0] 100, which only the warden role is paid; top rows",
+        "hp": "observed: in-formation kills from full orange, one hit",
+        "scoreBase": "observed: +100 in formation x2"
+      }
+    },
+    "red": {
+      "role": "warden",
+      "hp": 1,
+      "hitColours": [],
+      "scoreBase": 160,
+      "basis": {
+        "role": "inferred: orange changes into it mid-dive, it returns to the orange's slot and dives again; partly prior",
+        "hp": "observed: one hit, no colour change",
+        "scoreBase": "inferred: +420 x3, all diving = 2x160 + warden solo bonus 100 (210 if not a warden)"
+      }
+    }
+  },
+  "formationId": "mirage24",
+  "formation": {
+    "grid": {
+      "originX": 32,
+      "originY": 40,
+      "columnSpacing": 16,
+      "rowSpacing": 20
+    },
+    "slots": [
+      {
+        "row": 0,
+        "column": 3,
+        "role": "warden"
+      },
+      {
+        "row": 0,
+        "column": 6,
+        "role": "warden"
+      },
+      {
+        "row": 1,
+        "column": 1,
+        "role": "warden"
+      },
+      {
+        "row": 1,
+        "column": 4,
+        "role": "warden"
+      },
+      {
+        "row": 1,
+        "column": 5,
+        "role": "warden"
+      },
+      {
+        "row": 1,
+        "column": 8,
+        "role": "warden"
+      },
+      {
+        "row": 2,
+        "column": 1,
+        "role": "wing"
+      },
+      {
+        "row": 2,
+        "column": 2,
+        "role": "wing"
+      },
+      {
+        "row": 2,
+        "column": 3,
+        "role": "wing"
+      },
+      {
+        "row": 2,
+        "column": 4,
+        "role": "wing"
+      },
+      {
+        "row": 2,
+        "column": 5,
+        "role": "wing"
+      },
+      {
+        "row": 2,
+        "column": 6,
+        "role": "wing"
+      },
+      {
+        "row": 2,
+        "column": 7,
+        "role": "wing"
+      },
+      {
+        "row": 2,
+        "column": 8,
+        "role": "wing"
+      },
+      {
+        "row": 3,
+        "column": 0,
+        "role": "drone"
+      },
+      {
+        "row": 3,
+        "column": 1,
+        "role": "drone"
+      },
+      {
+        "row": 3,
+        "column": 2,
+        "role": "drone"
+      },
+      {
+        "row": 3,
+        "column": 3,
+        "role": "drone"
+      },
+      {
+        "row": 3,
+        "column": 4,
+        "role": "drone"
+      },
+      {
+        "row": 3,
+        "column": 5,
+        "role": "drone"
+      },
+      {
+        "row": 3,
+        "column": 6,
+        "role": "drone"
+      },
+      {
+        "row": 3,
+        "column": 7,
+        "role": "drone"
+      },
+      {
+        "row": 3,
+        "column": 8,
+        "role": "drone"
+      },
+      {
+        "row": 3,
+        "column": 9,
+        "role": "drone"
+      }
+    ],
+    "captiveSlots": []
+  },
+  "paths": {
+    "entry-corner-loop": {
+      "id": "entry-corner-loop",
+      "mirror": true,
+      "start": [-16, 44],
+      "segments": [
+        {
+          "type": "bezier",
+          "c1": [48, 52],
+          "c2": [24, 152],
+          "to": [81, 152],
+          "speed": 1.9
+        },
+        {
+          "type": "loop",
+          "radius": 20,
+          "turns": 1,
+          "dir": "ccw",
+          "speed": 1.9
+        },
+        {
+          "type": "toSlot",
+          "speed": 1.9
+        }
+      ]
+    },
+    "entry-top-hook": {
+      "id": "entry-top-hook",
+      "mirror": true,
+      "start": [72, -16],
+      "segments": [
+        {
+          "type": "bezier",
+          "c1": [72, 32],
+          "c2": [94, 54],
+          "to": [111, 66],
+          "speed": 1.75
+        },
+        {
+          "type": "bezier",
+          "c1": [70, 86],
+          "c2": [63, 91],
+          "to": [63, 123],
+          "speed": 1.75
+        },
+        {
+          "type": "arc",
+          "radius": 24,
+          "degrees": 180,
+          "dir": "ccw",
+          "speed": 1.75
+        },
+        {
+          "type": "toSlot",
+          "speed": 1.75
+        }
+      ]
+    },
+    "entry-rise-weave": {
+      "id": "entry-rise-weave",
+      "mirror": true,
+      "start": [28, 296],
+      "segments": [
+        {
+          "type": "bezier",
+          "c1": [30, 230],
+          "c2": [102, 220],
+          "to": [97, 168],
+          "speed": 1.9
+        },
+        {
+          "type": "sine",
+          "amplitude": 10.5,
+          "wavelength": 45,
+          "duration": 40,
+          "speed": 1.9
+        },
+        {
+          "type": "toSlot",
+          "speed": 1.9
+        }
+      ]
+    }
+  },
+  "stage": {
+    "waves": [
+      {
+        "at": 0,
+        "entryPath": "entry-corner-loop",
+        "spacing": 12,
+        "slots": [
+          {
+            "alien": "grey",
+            "mirror": false,
+            "trailing": false,
+            "home": 14
+          },
+          {
+            "alien": "grey",
+            "mirror": true,
+            "trailing": false,
+            "home": 23
+          },
+          {
+            "alien": "grey",
+            "mirror": false,
+            "trailing": false,
+            "home": 15
+          },
+          {
+            "alien": "grey",
+            "mirror": true,
+            "trailing": false,
+            "home": 22
+          },
+          {
+            "alien": "grey",
+            "mirror": false,
+            "trailing": false,
+            "home": 16
+          },
+          {
+            "alien": "grey",
+            "mirror": true,
+            "trailing": false,
+            "home": 21
+          },
+          {
+            "alien": "grey",
+            "mirror": false,
+            "trailing": false,
+            "home": 17
+          },
+          {
+            "alien": "grey",
+            "mirror": true,
+            "trailing": false,
+            "home": 20
+          },
+          {
+            "alien": "grey",
+            "mirror": false,
+            "trailing": false,
+            "home": 18
+          },
+          {
+            "alien": "grey",
+            "mirror": true,
+            "trailing": false,
+            "home": 19
+          }
+        ]
+      },
+      {
+        "at": 200,
+        "entryPath": "entry-top-hook",
+        "spacing": 12,
+        "slots": [
+          {
+            "alien": "purple",
+            "mirror": false,
+            "trailing": false,
+            "home": 13
+          },
+          {
+            "alien": "purple",
+            "mirror": true,
+            "trailing": false,
+            "home": 6
+          },
+          {
+            "alien": "purple",
+            "mirror": false,
+            "trailing": false,
+            "home": 12
+          },
+          {
+            "alien": "purple",
+            "mirror": true,
+            "trailing": false,
+            "home": 7
+          },
+          {
+            "alien": "purple",
+            "mirror": false,
+            "trailing": false,
+            "home": 11
+          },
+          {
+            "alien": "purple",
+            "mirror": true,
+            "trailing": false,
+            "home": 8
+          },
+          {
+            "alien": "purple",
+            "mirror": false,
+            "trailing": false,
+            "home": 10
+          },
+          {
+            "alien": "purple",
+            "mirror": true,
+            "trailing": false,
+            "home": 9
+          }
+        ]
+      },
+      {
+        "at": 384,
+        "entryPath": "entry-rise-weave",
+        "spacing": 14,
+        "slots": [
+          {
+            "alien": "orange",
+            "mirror": false,
+            "trailing": false,
+            "home": 2
+          },
+          {
+            "alien": "orange",
+            "mirror": true,
+            "trailing": false,
+            "home": 5
+          },
+          {
+            "alien": "orange",
+            "mirror": false,
+            "trailing": false,
+            "home": 3
+          },
+          {
+            "alien": "orange",
+            "mirror": true,
+            "trailing": false,
+            "home": 4
+          },
+          {
+            "alien": "orange",
+            "mirror": false,
+            "trailing": false,
+            "home": 0
+          },
+          {
+            "alien": "orange",
+            "mirror": true,
+            "trailing": false,
+            "home": 1
+          }
+        ]
+      }
+    ]
+  },
+  "basis": {
+    "formation": "observed: columns 32+16k from sway-calibrated settled positions; rows 40/60/80/100 from settled sprite tops (assumes 1 px art inset); the breathe displacements show 4 row coordinates, so no captive row. Inferred: the empty lower-row orange slot at column 4 (killed orange's track plus mirror symmetry); captiveSlots empty (no capture seen, no extra row).",
+    "waves": "observed: wave composition and mirrored pairs; launch steps fitted per enemy (grey ~0, purple ~201, orange ~386); 10/14 gap pattern reproduced by spacing 12/12/14 with 4-step round-robin launch turns; homes from each enemy's settling track and from the slots left empty by enemies killed in flight. Inferred: homes of enemies killed before arriving, by symmetry.",
+    "paths": "observed: all three authored as new paths, fitted by grid search and checked with sample-path.mjs against measured anchors (grey rms 1.8 px, purple 3.1 px, orange 2.8 px). None of the base pack's three entry paths match the footage."
+  }
+}

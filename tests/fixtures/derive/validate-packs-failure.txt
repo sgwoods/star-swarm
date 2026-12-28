@@ -1,0 +1,9 @@
+validate-packs: classic: OK — 7 alien(s), 17 path(s), 21 stage(s), 19 sprite(s), 30 sound(s), 1 formation(s), rules.json
+validate-packs: derived: OK — 4 alien(s), 7 path(s), 1 stage(s), 4 sprite(s), 0 sound(s), 1 formation(s), no rules.json
+validate-packs: variants/derived.json: OK — 2 pack(s): classic + derived, 4 preset(s), default A -> rank A, 4 persona(s): beginner, normal, expert, astronaut
+validate-packs: shelf: empty
+validate-packs: playability derived: 9 stage(s) flown by astronaut and normal over 16 seeds — 1 problem(s)
+
+validate-packs: 1 problem(s):
+  derived/stages/derived-1.json:
+    playability entry: derived-1 as stage 1 of derived (rank A): orange #18 strays to (33.0, 306.0) on its entry, more than 16 px outside the 224×288 playfield
